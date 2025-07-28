@@ -44,7 +44,7 @@ schema_list:
 
 #### 4.开始打字
 
-切换到kagiroi，尝试输入一些文字　(默认选用了罗马字布局) ，例如 kagiroinyuuryokunohatutaiken
+切换到kagiroi，尝试输入一些文字　(kagiroi默认选用了罗马字布局) ，例如 kagiroinyuuryokunohatutaiken
 
 看到如下输出，
 
