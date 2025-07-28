@@ -39,7 +39,7 @@ kagiroi:
     __include: kagiroi:/alphabet/4_dan
 ```
 
-rime本身的speller也需要知道额外按键的存在，找到上方的 `speller`，将其配置成 `__include: kagiroi:/alphabet/4_dan_hira`
+Rime本身的speller也需要知道额外按键的存在，找到上方的 `speller`，将其配置成 `__include: kagiroi:/alphabet/4_dan_hira`
 ```yaml
 speller:
   # __include: kagiroi:/alphabet/3_dan_hira
