@@ -48,7 +48,7 @@ schema_list:
 
 看到如下输出，
 
-<img width="641" height="58" alt="CleanShot 2025-07-28 at 10 40 31" src="https://github.com/user-attachments/assets/992c0e18-6236-491f-91c1-c96afc08d270" />
+![成功示例](https://github.com/user-attachments/assets/c8c391d5-bfca-482b-8b97-2752197268ea)
 
 恭喜！kagiroi就此安装完成。
 
