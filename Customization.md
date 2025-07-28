@@ -48,12 +48,14 @@ speller:
   __include: kagiroi:/alphabet/4_dan_hira
 ```
 
-由于数字和部分的符号键被占用，标点处理器的配置也需要做调整以让出键位，找到 `punctuator`，将其配置成 `__include: kagiroi:/alphabet/4_dan_hira`
+由于数字和部分的符号键被占用，标点处理器的配置也需要做调整以让出键位，找到 `punctuator`，将其配置成 `kagiroi:/alphabet/4_dan_hira`
 ```yaml
-speller:
-  # __include: kagiroi:/alphabet/3_dan_hira
-  # use 4_dan_hira if you want to use ansikana or other layout that requires 4 rows of keys
-  __include: kagiroi:/alphabet/4_dan_hira
+punctuator:
+  __patch:
+    # - kagiroi:/punct/3_dan
+    # use 4_dan if you want to use ansikana or other layout that requires 4 rows of keys
+    - kagiroi:/punct/4_dan
+
 ```
 
 这样我们就把kagiroi的键位布局调整成了ANSI键盘的假名布局，当然，如果不是用到4段式键盘的布局，只需要改`layout`的值就可以了
