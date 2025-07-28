@@ -74,6 +74,48 @@ kagiroi:
       size: 1 
 ```
 
+## 4.添加自定义短语
+
+你可以在`kagiroi.dict.yaml`处添加自定义短语，自定义短语将优先输出
+
+```yaml
+# Rime dictionary
+# encoding: utf-8
+# Dictionary for kagiroi's table translator
+---
+name: kagiroi
+version: 20241204
+sort: by_weight
+...
+
+
+# Add your own words here, format:
+# Word{Tab}Pronounciation(in hiragana)
+中州韻	ちゅうしゅういん
+小狼毫	うぃーぜる
+鼠鬚管	すくわーる
+```
+
+自定义短语默认不参加句子的组成，你也可以选择开启，方法如下：
+
+在配置文件中，找到 `kagiroi/translator/allow_table_word` 将`false`修改为`true`
+
+需要注意的是，只有被上屏过的短语，才会参加到句子的组成中
+
+```yaml
+kagiroi:
+  translator:
+      # allow table words to participate in sentence formation (only after being committed)
+      allow_table_word: false
+```
+
+效果如下:
+
+![自定义短语组句](https://github.com/user-attachments/assets/ccb6bf5f-7598-49b4-959b-37fda68bf38f)
+
+
+
+
 
 
 
