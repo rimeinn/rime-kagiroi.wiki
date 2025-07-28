@@ -17,7 +17,7 @@ kagiroi的另一个很大的特点是在 Speller 阶段就把用户的输入 (ra
 那么你很适合用カギロイ！
 ## 2.快速上手
 
-如果你不是很急，首先推荐你使用Rime的官方方案管理工具 [plum/東風破](https://github.com/rime/plum), 可以很方便地更新/管理 Rime 方案
+如果你不是很急，首先推荐你使用Rime的官方方案管理工具 [plum/東風破](https://github.com/rime/plum)， 可以很方便地更新/管理 Rime 方案
 
 #### 1.  通过github页面获得plum后，执行以下命令，等待方案安装
 ```bash
@@ -25,7 +25,7 @@ rime-install rimeinn/rime-kagiroi
 ```
 > 如果你无论如何也厌倦使用命令行工具，也可以选择手动下载[本品的zip包](https://github.com/rimeinn/rime-kagiroi/archive/refs/heads/main.zip)，解压后放在Rime的用户文件夹中
 
-#### 2. 在default.yaml或者default.custom.yaml中给schema_list添加上 `- schema: kagiroi`
+#### 2. 在`default.yaml`或者`default.custom.yaml`中给`schema_list`添加上 `- schema: kagiroi`
 
 > 小狼毫也可以在其GUI页面进行操作
 
