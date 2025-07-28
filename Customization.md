@@ -114,7 +114,39 @@ kagiroi:
 ![自定义短语组句](https://github.com/user-attachments/assets/ccb6bf5f-7598-49b4-959b-37fda68bf38f)
 
 
+## 5.義訓
+kagiroi本身就会将用户上屏的词添加到`userdict`中，这种特性一般称作"自动造词"
 
+但是在日语输入中也有自动造词无法覆盖的场景
+
+例如『由崎星空』这个词，读作『ゆざきなさ』，『ゆざき』的部分还好，『星空』通常是读作『ほしぞら』，而不是『なさ』，所以通过自动造词是无法造出这个词的，而这就是『義訓』的适用场景
+
+下面我们来通过『義訓』功能添加这个词汇
+
+先打这个词的发音部分 『ゆざきなさ』
+
+![義訓示例1](https://github.com/user-attachments/assets/ddcbf0d2-f818-42cb-8ec1-37122983de35)
+
+输入`;`，按空格确认读音，此时出现『義訓』的提示
+
+![義訓示例2](https://github.com/user-attachments/assets/81b683c1-03f4-4b21-9216-ffdcb1bdcb92)
+
+继续输入能将『由崎星空』这四个字打出来的发音，例如『ゆざきほしぞら』
+
+![義訓示例3](https://github.com/user-attachments/assets/3287cce2-ce84-43ba-a9fb-084cc84be3d0)
+
+按空格进入选重环节
+
+![義訓示例4](https://github.com/user-attachments/assets/939a4b31-8171-4d5a-a799-71ca1623bc55)
+
+
+确认上屏，完成添加
+
+再次输入 『ゆざきなさ』，可以发现该词已经进入了候选列表
+
+![義訓示例5](https://github.com/user-attachments/assets/3b9e38a8-cc08-49a0-9095-96befd95e2cc)
+
+如果想要删除『義訓』添加的词，可以通过Rime默认的方式，即将高亮块移动到想要删除的词上面，按 `Control+k`
 
 
 
