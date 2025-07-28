@@ -48,7 +48,7 @@ schema_list:
 
 看到如下输出，
 
-![成功示例](https://github.com/user-attachments/assets/3d2ddb9b-3f8d-457e-a7f5-ea9d2e4a5d48)
+![成功示例](https://github.com/user-attachments/assets/309bde2c-b72c-4a85-bcdc-65a7dce66dc4)
 
 恭喜！kagiroi就此安装完成。
 
