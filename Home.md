@@ -53,7 +53,7 @@ schema_list:
 恭喜！kagiroi就此安装完成。
 
 ## 3.自定义指南
-
+参照 [自定义指南](https://github.com/rimeinn/rime-kagiroi/wiki/Customization)
 ## 4.进阶
 
 ## 5.遇到 bug 了
