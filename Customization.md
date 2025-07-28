@@ -65,7 +65,7 @@ punctuator:
 
 kagiroi支持输出多个句子候选 (即完整的匹配)，默认设置成了2个，可以进行手动调整
 
-找到文件中的 `kagiroi/translator/size/size` 配置项，将值修改成你希望输出的数目
+找到文件中的 `kagiroi/translator/sentence/size` 配置项，将值修改成你希望输出的数目
 ```yaml
 kagiroi:
   translator:
