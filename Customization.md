@@ -1,5 +1,8 @@
 本页面主要针对 kagiroi 的功能及相关配置项作出说明
 
+> 💡 **提示**
+>
+> 下面的内容如果涉及到配置项的修改，如果没有额外说明，都是在 `kagiroi.schema.yaml` 中进行的。你可以直接修改这个文件，更好的做法是创建一个 `kagiroi.custom.yaml` 通过patch的方式进行修改， 这样在更新时你的修改将得到保留
 
 ## 1.输入片假名
 词库中存在片假名候选，不过和其他日语输入法一样，用户也可以通过快捷键将编辑区的文本变成片假名从实现快速输入
@@ -20,11 +23,7 @@ kagiroi中预置了三种布局可以切换
 3. szromaji 作者自定义的一套扩展假名布局
 
 #### 如何切换？
-布局的设置定义在文件`kagiroi.schema.yaml`中，可以直接修改，或者通过创建一个`kagiroi.custom.yaml`通过patch的方式修改
-
-后者更好，因为这样更新方案的时候就不会被替换了
-
-找到文件的末尾 `kagiroi/layout` 配置项， 修改成希望的值即可
+找到配置文件的末尾 `kagiroi/layout` 配置项， 修改成希望的值即可
 ```yaml
 kagiroi:
   layout: ansikana
@@ -61,6 +60,19 @@ punctuator:
 这样我们就把kagiroi的键位布局调整成了ANSI键盘的假名布局
 
 当然，如果不是用到4段式键盘的布局，只需要改`layout`的值就可以了
+
+## 3.调整输出句子的数量
+
+kagiroi支持输出多个句子候选 (即完整的匹配)，默认设置成了2个，可以进行手动调整
+
+找到文件中的 `kagiroi/translator/size/size` 配置项，将值修改成你希望输出的数目
+```yaml
+kagiroi:
+  translator:
+    sentence: 
+      # number of sentence candidates
+      size: 1 
+```
 
 
 
