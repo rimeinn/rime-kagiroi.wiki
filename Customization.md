@@ -48,7 +48,7 @@ speller:
   __include: kagiroi:/alphabet/4_dan_hira
 ```
 
-由于数字和部分的符号键被占用，标点处理器的配置也需要做调整以让出键位，找到 `punctuator`，将其配置成 `kagiroi:/alphabet/4_dan_hira`
+由于数字和部分的符号键被占用，标点处理器的配置也需要做调整以让出键位，找到 `punctuator`，将其配置成 `kagiroi:/alphabet/4_dan`
 ```yaml
 punctuator:
   __patch:
