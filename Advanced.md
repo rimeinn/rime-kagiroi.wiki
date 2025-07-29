@@ -62,9 +62,11 @@ kagiroi:
       # since you can avoid typing n twice to get ん
       - xform/^(.*)n$/$1ん/
 ```
-这里定义了一个类似comment_formatter的东西，使用与`algebra`相近的形式，在translator里对speller的输出做了一层转换，这里的`xform/^(.*)n$/$1ん/`意即将句尾出现的n解释成ん
+这里定义了一个形式类似`algebra`的正则转换，在translator里对speller的输出做了处理
 
-如果用户继续输入a，那么speller将会把n和a组成na得到な，对于speller来说，并没有发生歧义，因为翻译阶段发生的事情与拼写阶段（Speller）无关，从而巧妙地解决了上面的问题
+这里的`xform/^(.*)n$/$1ん/`意即将句尾出现的n解释成ん
+
+如果用户继续输入a，那么speller将会把n和a组成na得到な，对于speller来说，并没有发生歧义，因为翻译阶段发生的事情与拼写阶段（speller）无关，从而巧妙地解决了上面的问题
 
 `input_mapping`可以实现更多有意思的功能，让我们发挥想象力，实现一个**踊り字**功能
 
