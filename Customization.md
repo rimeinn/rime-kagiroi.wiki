@@ -125,7 +125,7 @@ kagiroi本身就会将用户上屏的词添加到`userdict`中，这种特性一
 
 ![義訓示例5](https://github.com/user-attachments/assets/3b9e38a8-cc08-49a0-9095-96befd95e2cc)
 
-如果想要删除『義訓』添加的词，可以通过Rime默认的方式，即将高亮块移动到想要删除的词上面，按 `Control+k`
+如果想要删除『義訓』添加的词，可以通过Rime默认的方式，即将高亮块移动到想要删除的词上面，按 `Control+k` 或 `Control+Delete`
 
 
 
