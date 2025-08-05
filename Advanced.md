@@ -24,16 +24,16 @@
 |./|kagiroi_szromaji.dict.yaml|SZ罗马字布局(词典)|
 |./|kagiroi_kanji.schema.yaml|汉字伪方案(引导Rime生成汉字词典的prism)|
 |./|kagiroi_kanji.dict.yaml|汉字词典|
-|./|kagiroi_matrix.schema.yaml|链接矩阵伪方案(引导Rime生成链接矩阵的prism)|
+|./|kagiroi_matrix.schema.yaml|链接矩阵伪方案|
 |./|kagiroi_matrix.dict.yaml|链接矩阵词典|
 |./|kagiroi.ico|图标(仅在小狼毫中生效)|
 |./|kagiroi_custom_phrases.txt|用户自定义词典(可能需要手动创建)|
 |./lua/kagiroi/|kagiroi_kana_speller.lua|利用布局的词典将用户的输入(raw input)处理成平假名|
-|./lua/kagiroi/|kagiroi_translator.lua|将平假名序列翻译成候选词|
-|./lua/kagiroi/|kagiroi_viterbi.lua|根据输入构建viterbi格(lattice)，利用KSP算法获得句子候选和前缀候选|
+|./lua/kagiroi/|kagiroi_translator.lua|kagiroi的主翻译器，将平假名翻译成候选|
+|./lua/kagiroi/|kagiroi_viterbi.lua|kagiroi整句算法封装，供 kagiroi_translator.lua 使用|
 |./lua/kagiroi/|kagiroi.lua|Lua中使用到的一些共性方法|
-|./lua/kagiroi/|lru.lua|缓存组件，kagiroi_viterbi.lua中有使用|
-|./lua/kagiroi/|priority_queue.lua|优先队列，kagiroi_viterbi.lua中有使用|
+|./lua/kagiroi/|lru.lua|缓存组件，供 kagiroi_viterbi.lua 使用|
+|./lua/kagiroi/|priority_queue.lua|优先队列，供 kagiroi_viterbi.lua 使用|
 |./lua/kagiroi/|segmenter.lua|分词器，从Mozc定义文件中自动生成|
 |./opencc/|kagiroi_h2k.json|平假名->片假名滤镜定义|
 |./opencc/|kagiroi_h2k.txt|平假名->片假名滤镜数据|
