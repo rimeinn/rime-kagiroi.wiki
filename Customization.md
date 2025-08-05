@@ -76,16 +76,21 @@ kagiroi:
 
 ## 4.添加自定义短语
 
-你可以在`kagiroi.dict.yaml`处添加自定义短语，自定义短语将优先输出
+你可以在 `kagiroi_custom_phrases.txt`处添加自定义短语，自定义短语将优先输出
+
+> 如果你是通过 `plum` 安装，你需要自己创建这个文件
 
 ```yaml
-# Rime dictionary
-# encoding: utf-8
-# Dictionary for kagiroi's table translator
----
-name: kagiroi
-version: 20241204
-sort: by_weight
+# Rime table
+# coding: utf-8
+#@db/db_name	kagiroi_custom_phrases
+#@db/db_type	tabledb
+
+# Add your own words here, format:
+# Word{Tab}Pronounciation(in hiragana)
+中州韻	ちゅうしゅういん
+小狼毫	うぃーぜる
+鼠鬚管	すくわーる
 ...
 
 
