@@ -9,7 +9,9 @@
 | 路径 | 文件名 | 说明 |
 | :--- | :--- | :--- |
 |./|kagiroi.schema.yaml|kagiroi方案定义|
-|./|kagiroi.dict.yaml|用户自定义短语词库|
+|./|kagiroi.dict.yaml|kagiroi词典|
+|./|kagiroi.mozc.dict.yaml|mozc词典|
+|./|kagiroi.nico.dict.yaml|ニコニコ大百科词典|
 |./|kagiroi.yaml|kagiroi的一些通用配置|
 |./|kagiroi_romaji.schema.yaml|罗马字布局定义(引导Rime生成布局词典的prism，下同)|
 |./|kagiroi_romaji.dict.yaml|罗马字布局(词典)|
@@ -19,10 +21,11 @@
 |./|kagiroi_ansikana.dict.yaml|ANSI假名布局(词典)|
 |./|kagiroi_szromaji.schema.yaml|SZ罗马字布局定义|
 |./|kagiroi_szromaji.dict.yaml|SZ罗马字布局(词典)|
-|./|kagiroi_kanji.schema.yaml|汉字定义(引导Rime生成汉字词典的prism)|
+|./|kagiroi_kanji.schema.yaml|汉字伪方案(引导Rime生成汉字词典的prism)|
 |./|kagiroi_kanji.dict.yaml|汉字词典|
-|./lua/kagiroi/dic.userdb|所有文件|leveldb形式储存的Mozc词典及链接矩阵数据|
-|./lua/kagiroi/|kagiroi_dict.lua|访问mozc数据|
+|./|kagiroi_matrix.schema.yaml|链接矩阵伪方案(引导Rime生成链接矩阵的prism)|
+|./|kagiroi_matrix.dict.yaml|链接矩阵词典|
+|./|kagiroi_custom_phrases.txt|用户自定义词典(可能需要手动创建)|
 |./lua/kagiroi/|kagiroi_kana_speller.lua|利用布局的词典将用户的输入(raw input)处理成平假名|
 |./lua/kagiroi/|kagiroi_translator.lua|将平假名序列翻译成候选词|
 |./lua/kagiroi/|kagiroi_viterbi.lua|根据输入构建viterbi格(lattice)，利用KSP算法获得句子候选和前缀候选|
