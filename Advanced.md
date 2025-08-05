@@ -1,5 +1,4 @@
-本页面主要针对 kagiroi 的一些稍复杂的用法做出说明
-> ⚠️ 本页面暂未编辑完成
+本页面主要针对 kagiroi 的一些稍复杂的用法做出说明，可能需要对`Rime`有一定的了解
 
 ## 0.kagiroi文件说明
 为了更好的理解其他的功能，有必要对kagiroi的所有文件有个大致的了解
@@ -16,8 +15,6 @@
 |./|kagiroi.yaml|kagiroi的一些通用配置|
 |./|kagiroi_romaji.schema.yaml|罗马字布局定义(引导Rime生成布局词典的prism，下同)|
 |./|kagiroi_romaji.dict.yaml|罗马字布局(词典)|
-|./|kagiroi_ansikana.schema.yaml|ANSI假名布局定义|
-|./|kagiroi_ansikana.dict.yaml|ANSI假名布局(词典)|
 |./|kagiroi_ansikana.schema.yaml|ANSI假名布局定义|
 |./|kagiroi_ansikana.dict.yaml|ANSI假名布局(词典)|
 |./|kagiroi_szromaji.schema.yaml|SZ罗马字布局定义|
@@ -94,7 +91,7 @@ kagiroi:
 
 配置`recognizer`，用于和`affix_segmentor`配合标记`kagiroi`段落
 ```yaml
- recognizer/patterns/kagiroi: '(^ok[a-zぁ-ゟー\-;]*|[ぁ-ゟー][a-zぁ-ゟー\-;]*$)'
+ recognizer/patterns/kagiroi: '(^ok[a-zぁ-ゟー\-;]*$|[ぁ-ゟー][a-zぁ-ゟー\-;]*$)'
 ```
 需要注意的是`^ok`要和上面`prefix`的配置对应
 
@@ -116,10 +113,49 @@ patch:
     layout: romaji
     speller:
       __include: kagiroi:/alphabet/3_dan
-  recognizer/patterns/kagiroi: '(^ok[a-zぁ-ゟー\-;]*|[ぁ-ゟー][a-zぁ-ゟー\-;]*$)'
+  recognizer/patterns/kagiroi: '(^ok[a-zぁ-ゟー\-;]*$|[ぁ-ゟー][a-zぁ-ゟー\-;]*$)'
 ```
 ## 2.自制一个布局
+布局可以视为一个把用户输入转换成平假名的方案，例如，`romaji`布局的定义:
+```yaml
+# kagiroi_romaji.schema.yaml
+schema:
+  schema_id: kagiroi_romaji
+  name: kagiroi layout (romaji)
+  version: '20250717'
 
+speller:
+  __include: kagiroi:/alphabet/3_dan
+  # support Hepburn romanization
+  algebra:
+    # ti→chi、tya→cha
+    - derive/^t(?:(i)|y([aueo]))$/ch$1$2/
+    # tya→cya
+    - derive/^t(y[aiueo])$/c$1/
+    # zi→ji、zya→jya
+    - derive/^z(i|y[aiueo])$/j$1/
+    # hu→fu、hwa→fa
+    - derive/^h(?:(u)|w([aioe]))$/f$1$2/
+    # si→shi、sya→sha
+    - derive/^s(?:(i)|y([aueo]))$/sh$1$2/
+    # jya→ja
+    - derive/^jy([aueo])$/j$1/
+
+translator:
+  dictionary: kagiroi_romaji
+
+__include: kagiroi:/preset_for_layout
+```
+其中主要是两个配置
+1. 定义`speller`，主要是定义用到的`alphabet`，确保在dictionary里用到的所有的编码都在`alphabet`里出现
+> `algebra`可以帮助你对拼写做转换，例如本例当中的`algebra`把从训令式罗马字`derive`出赫本式罗马字，这不是必须的，你也可以都写在`dict.yaml`中
+2. 定义`translator`，指定使用的字典，一般是和`schema`同名
+
+接着创建一个你的`dict.yaml`，比如`kagiroi_romaji.schema.yaml`对应的是`kagiroi_romaji.dict.yaml`
+
+然后在里面写上平假名与按键之间的对应
+
+完成后，将该布局添加至`kagiroi.schema.yaml`的依赖后，参照[自定义](https://github.com/rimeinn/rime-kagiroi/wiki/Customization)中的"切换布局"一节，完成配置
 ## 3.用input_mapping来调整拼写
 
 如果使用过罗马字输入法，你可能就会发现，在句子中间只有输入两个`n`才会被转换为ん
@@ -182,3 +218,38 @@ kagiroi:
 
 
 ## 4.添加词库
+如果希望自行添加`kagiroi`词库，可以创建一个`kagiroi.xxx.dict.yaml`文件，添加到`kagiroi.dict.yaml`的`import_tables`里
+```yaml
+# kagiroi.dict.yaml
+# Rime dictionary
+# encoding: utf-8
+# Dictionary for kagiroi's table translator
+---
+name: kagiroi
+version: 20241204
+sort: by_weight
+use_preset_vocabulary: false
+import_tables:
+  - kagiroi.mozc
+  - kagiroi.nico
+  - kagiroi.manual
+  # 添加到这里！
+...
+```
+词库的格式是这样的
+```
+生きもの|701 376	いきもの	6083
+```
+第一个字段是是词条，格式为`{entry}|{left_id} {right_id}`
+
+其中 `{entry}` 表示转换的内容，`{left_id}`表示对于上文来说，该词的品词id，同理，`{right_id}`表示对于下文来说，该词的品词id
+
+例如，`701`表示`701 動詞,自立,*,*,一段,連用形,*`，`376`表示`376 助詞,格助詞,一般,*,*,*,もの`
+
+每个`id`分别对应什么品词属性，可以参照[这里](https://github.com/google/mozc/blob/master/src/data/dictionary_oss/id.def)
+
+在ニコニコ大百科的处理中，我将词条的品词id都设置为了`1920`，表示固有名词，对于百科类的词库是比较~偷懒~恰当的，可以作为参考
+
+第二个字段是该词的読み，用平假名表示，特别的，ー(长音符号)也可以使用
+
+第3个字段，为该词本身的`cost`，该值越高，其权重则越低，一般来说，`8000`是一个比较合适的起点
