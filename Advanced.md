@@ -90,13 +90,15 @@ kagiroi:
 ```
 这里进行的配置和在`kagiroi.schema.yaml`的`kagiroi`下面的配置是通用的，其中`prefix`和`tips`是提供给`affix_segmentor`的配置，分别是`kagiroi`段落的前缀，和触发`affix_segmentor`时展示的`tips`
 
-这里我的前缀使用了`ok`，可以按需进行修改
+这里的前缀使用了`ok`，可以按需进行修改
 
 配置`recognizer`，用于和`affix_segmentor`配合标记`kagiroi`段落
 ```yaml
  recognizer/patterns/kagiroi: '(^ok[a-zぁ-ゟー\-;]*|[ぁ-ゟー][a-zぁ-ゟー\-;]*$)'
 ```
-需要注意的是`^ok`要和上面`prefix`的配置对应，| 后面的部分是为了让`partial selection`后剩余的部分也被打上`kagiroi`继续处理
+需要注意的是`^ok`要和上面`prefix`的配置对应
+
+> | 后面的部分是为了让`partial selection`后剩余的部分也被打上`kagiroi`继续处理
 
 至此配置结束，整体看起来大概是这样
 ```yaml
