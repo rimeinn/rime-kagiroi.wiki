@@ -93,24 +93,6 @@ kagiroi:
 鼠鬚管	すくわーる
 ```
 
-自定义短语默认不参加句子的组成，你也可以选择开启，方法如下：
-
-在配置文件中，找到 `kagiroi/translator/allow_table_word` 将`false`修改为`true`
-
-需要注意的是，只有被上屏过的短语，才会参加到句子的组成中
-
-```yaml
-kagiroi:
-  translator:
-      # allow table words to participate in sentence formation (only after being committed)
-      allow_table_word: false
-```
-
-效果如下:
-
-![自定义短语组句](https://github.com/user-attachments/assets/ccb6bf5f-7598-49b4-959b-37fda68bf38f)
-
-
 ## 5.義訓
 kagiroi本身就会将用户上屏的词添加到`userdict`中，这种特性一般称作"自动造词"
 
