@@ -44,8 +44,8 @@
 
 实现这个功能的思路是这样：
 - 将`kagiroi`添加到主方案的依赖列表中
-- 使`kagiroi`的`kagiroi_kana_speller`和`kagiroi_translator`添加到你的`engine`组件列表中，使得`kagiroi`的逻辑介入到主方案中
-- 为你的主方案找一个用不到的前缀，分配给`kagiroi`，使用`rime`提供的`affix_segmentor`给以该前缀开始的段落打上`kagiroi`标签，从而被`kagiroi`的`speller`和`translator`所识别并处理
+- 将`kagiroi`的`kagiroi_kana_speller`和`kagiroi_translator`添加到你的`engine`组件列表中，使得`kagiroi`的逻辑介入到主方案中
+- 为你的主方案找一个用不到的前缀，分配给`kagiroi`，使用`rime`提供的`affix_segmentor`给以该前缀开始的段落打上`kagiroi`标签，使其被`kagiroi`的`speller`和`translator`所识别并处理
 
 下面说具体操作
 
@@ -70,7 +70,7 @@ engine/translators/+:
 ```
 
 4. 添加`affix_segmentor@kagiroi`，用于标识`kagiroi`段落
-```
+```yaml
 engine/segmentors/@before 6: affix_segmentor@kagiroi
 ```
 这个`affix_segmentor`可以放在`abc_segmentor`的后面，因为`affix_segmentor`会擦除掉段落的`abc`标签，如果放在`abc_segmentor`的前面会使`kagiroi`段落又被`abc_segmentor`写上`abc`标签，最终导致段落被你的主方案处理
@@ -95,7 +95,7 @@ kagiroi:
 ```
 需要注意的是`^ok`要和上面`prefix`的配置对应
 
-> | 后面的部分是为了让`partial selection`后剩余的部分也被打上`kagiroi`继续处理
+> | 后面的部分是为了让`partial selection`后剩余的部分也被打上`kagiroi`标签，从而继续被`kagiroi`处理
 
 至此配置结束，整体看起来大概是这样
 ```yaml
@@ -252,4 +252,4 @@ import_tables:
 
 第二个字段是该词的読み，用平假名表示，特别的，ー(长音符号)也可以使用
 
-第3个字段，为该词本身的`cost`，该值越高，其权重则越低，一般来说，`8000`是一个比较合适的起点
+第三个字段，为该词本身的`cost`，该值越高，其权重则越低，一般来说，`8000`是一个比较合适的起点
