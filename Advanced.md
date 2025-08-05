@@ -9,9 +9,10 @@
 | 路径 | 文件名 | 说明 |
 | :--- | :--- | :--- |
 |./|kagiroi.schema.yaml|kagiroi方案定义|
-|./|kagiroi.dict.yaml|kagiroi词典|
-|./|kagiroi.mozc.dict.yaml|mozc词典|
-|./|kagiroi.nico.dict.yaml|ニコニコ大百科词典|
+|./|kagiroi.dict.yaml|kagiroi主词库|
+|./|kagiroi.mozc.dict.yaml|mozc词库|
+|./|kagiroi.nico.dict.yaml|ニコニコ大百科词库|
+|./|kagiroi.manual.dict.yaml|手工增补词库|
 |./|kagiroi.yaml|kagiroi的一些通用配置|
 |./|kagiroi_romaji.schema.yaml|罗马字布局定义(引导Rime生成布局词典的prism，下同)|
 |./|kagiroi_romaji.dict.yaml|罗马字布局(词典)|
