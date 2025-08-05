@@ -80,19 +80,11 @@ kagiroi:
 
 > 如果你是通过 `plum` 安装，你需要自己创建这个文件
 
-```yaml
+```
 # Rime table
 # coding: utf-8
 #@db/db_name	kagiroi_custom_phrases
 #@db/db_type	tabledb
-
-# Add your own words here, format:
-# Word{Tab}Pronounciation(in hiragana)
-中州韻	ちゅうしゅういん
-小狼毫	うぃーぜる
-鼠鬚管	すくわーる
-...
-
 
 # Add your own words here, format:
 # Word{Tab}Pronounciation(in hiragana)
