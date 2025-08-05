@@ -55,6 +55,6 @@ schema_list:
 ## 3.自定义指南
 参照 [自定义指南](https://github.com/rimeinn/rime-kagiroi/wiki/Customization)
 ## 4.进阶
-
+参照 [进阶](https://github.com/rimeinn/rime-kagiroi/wiki/Advanced)
 ## 5.遇到 bug 了
 请在[Issue Page](https://github.com/rimeinn/rime-kagiroi/issues/new)报告，至为感谢。
