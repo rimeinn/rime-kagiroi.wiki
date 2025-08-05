@@ -8,9 +8,9 @@
 
 | 路径 | 文件名 | 说明 |
 | :--- | :--- | :--- |
-|./|kagiroi.schema.yaml|kagiroi方案定义|
-|./|kagiroi.dict.yaml|kagiroi主词库|
-|./|kagiroi.mozc.dict.yaml|mozc词库|
+|./|kagiroi.schema.yaml| kagiroi 方案定义|
+|./|kagiroi.dict.yaml| kagiroi 主词库|
+|./|kagiroi.mozc.dict.yaml| mozc 词库|
 |./|kagiroi.nico.dict.yaml|ニコニコ大百科词库|
 |./|kagiroi.manual.dict.yaml|手工增补词库|
 |./|kagiroi.yaml|kagiroi的一些通用配置|
@@ -35,11 +35,11 @@
 |./lua/kagiroi/|lru.lua|缓存组件，供 kagiroi_viterbi.lua 使用|
 |./lua/kagiroi/|priority_queue.lua|优先队列，供 kagiroi_viterbi.lua 使用|
 |./lua/kagiroi/|segmenter.lua|分词器，从Mozc定义文件中自动生成|
-|./opencc/|kagiroi_h2k.json|平假名->片假名滤镜定义|
-|./opencc/|kagiroi_h2k.txt|平假名->片假名滤镜数据|
-|./opencc/|kagiroi_h2kh.json|平假名->半角片假名滤镜定义|
-|./opencc/|kagiroi_h2kh.txt|平假名->半角片假名滤镜数据|
-
+|./lua/kagiroi/|pangu.lua|盘古之白滤镜，自动在中英文、数字间添加空格|
+|./opencc/|kagiroi_h2k.json|平假名 → 片假名滤镜定义|
+|./opencc/|kagiroi_h2k.txt|平假名 → 片假名滤镜数据|
+|./opencc/|kagiroi_h2kh.json|平假名 → 半角片假名滤镜定义|
+|./opencc/|kagiroi_h2kh.txt|平假名 → 半角片假名滤镜数据|
 
 ## 1.将本方案用作其他方案的副翻译器
 
@@ -47,15 +47,13 @@
 
 ## 3.用input_mapping来调整拼写
 
-我们知道，kagiroi 中用户输入到平假名的转换是通过“布局”（Layout）完成的。但这种直接转换存在一个问题：在罗马字布局中，如何处理 n 的歧义？
+如果使用过罗马字输入法，你可能就会发现，在句子中间只有输入两个`n`才会被转换为ん
 
-如果我们将 `n` 直接映射为 `ん`，当用户想输入 `な` (na) 时，按下 `n` 后会立即得到 `ん`，再输入 `a` 就会变成 `んあ`，这显然不是我们想要的。
+这是为了避免 ん ( `n` ) 与 な 行假名发生冲突，同时如果是在句子末尾，则需要输入一个`n`，就可以得到以ん结尾的候选，但是此时，输入法的`preedit`区域一般还不会把`n`转换成ん，这是因为输入法此时还不知道用户的输入是否结束
 
-为了解决这个问题，常见的罗马字输入法普遍采用 `nn` 来输入 `ん`，从而避免 `n` 成为 `な` 行假名前缀而产生的歧义。另外，如果n出现在句子的末尾，这种歧义便不再存在，就可以直接解释为ん
+这种特性很有用，可以帮助我们在末尾输出ん的时候省一个按键
 
-kagiroi的罗马字布局也是这样的，那kagiroi是怎么实现的呢？
-
-打开配置文件，我们可以找到下面的配置
+kagiroi 通过 kagiroi/translator/input_mapping 的配置也支持了这种特性
 
 ```yaml
 kagiroi:
@@ -71,7 +69,7 @@ kagiroi:
 
 这里的`xform/^(.*)n$/$1ん/`意即将句尾出现的n解释成ん
 
-如果用户继续输入a，那么speller将会把n和a组成na得到な，对于speller来说，并没有发生歧义，因为翻译阶段发生的事情与拼写阶段（speller）无关，从而巧妙地解决了上面的问题
+如果用户继续输入a，那么speller将会把n和a组成na得到な，对于speller来说，并没有发生歧义，因为翻译阶段发生的事情与拼写阶段（speller）无关
 
 `input_mapping`可以实现更多有意思的功能，让我们发挥想象力，实现一个**踊り字**功能
 
