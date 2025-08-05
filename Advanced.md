@@ -26,6 +26,7 @@
 |./|kagiroi_kanji.dict.yaml|汉字词典|
 |./|kagiroi_matrix.schema.yaml|链接矩阵伪方案(引导Rime生成链接矩阵的prism)|
 |./|kagiroi_matrix.dict.yaml|链接矩阵词典|
+|./|kagiroi.ico|图标(仅在小狼毫中生效)|
 |./|kagiroi_custom_phrases.txt|用户自定义词典(可能需要手动创建)|
 |./lua/kagiroi/|kagiroi_kana_speller.lua|利用布局的词典将用户的输入(raw input)处理成平假名|
 |./lua/kagiroi/|kagiroi_translator.lua|将平假名序列翻译成候选词|
