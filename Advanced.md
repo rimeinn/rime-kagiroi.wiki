@@ -32,7 +32,6 @@
 |./lua/kagiroi/|lru.lua|缓存组件，供 kagiroi_viterbi.lua 使用|
 |./lua/kagiroi/|priority_queue.lua|优先队列，供 kagiroi_viterbi.lua 使用|
 |./lua/kagiroi/|segmenter.lua|分词器，从Mozc定义文件中自动生成|
-|./lua/kagiroi/|pangu.lua|盘古之白滤镜，自动在中英文、数字间添加空格|
 |./opencc/|kagiroi_h2k.json|平假名 → 片假名滤镜定义|
 |./opencc/|kagiroi_h2k.txt|平假名 → 片假名滤镜数据|
 |./opencc/|kagiroi_h2kh.json|平假名 → 半角片假名滤镜定义|
@@ -91,11 +90,10 @@ kagiroi:
 
 配置`recognizer`，用于和`affix_segmentor`配合标记`kagiroi`段落
 ```yaml
- recognizer/patterns/kagiroi: '(^ok[a-zぁ-ゟー\-;]*$|[ぁ-ゟー][a-zぁ-ゟー\-;]*$)'
+ recognizer/patterns/kagiroi: '^(?:ok|\xE3\x81[\x81-\xBF]|\xE3\x82[\x80-\x9F]|\xE3\x83\xBC)(?:\xE3\x81[\x81-\xBF]|\xE3\x82[\x80-\x9F]|\xE3\x83\xBC|[a-z\-;])*$'
 ```
 需要注意的是`^ok`要和上面`prefix`的配置对应
 
-> | 后面的部分是为了让部分上屏后剩余的文本也能被识别并打上`kagiroi`标签，从而继续被`kagiroi`处理
 
 至此，完整的配置如下所示：
 ```yaml
@@ -113,7 +111,7 @@ patch:
     layout: romaji
     speller:
       __include: kagiroi:/alphabet/3_dan
-  recognizer/patterns/kagiroi: '(^ok[a-zぁ-ゟー\-;]*$|[ぁ-ゟー][a-zぁ-ゟー\-;]*$)'
+  recognizer/patterns/kagiroi: '^(?:ok|\xE3\x81[\x81-\xBF]|\xE3\x82[\x80-\x9F]|\xE3\x83\xBC)(?:\xE3\x81[\x81-\xBF]|\xE3\x82[\x80-\x9F]|\xE3\x83\xBC|[a-z\-;])*$'
 ```
 ## 2.自制一个布局
 布局可以视为一个将用户输入转换成平假名的方案(schema)，例如，`romaji`布局的定义:
