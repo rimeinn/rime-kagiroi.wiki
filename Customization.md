@@ -16,7 +16,7 @@
 
 ## 2.切换布局
 kagiroi中预置了三种布局可以切换
-1. romaji 罗马字，适配了训令式和赫本式的罗马字输入方式，额外增加了 `q` 可以输入长音，以释放 -/= 键作翻页之用
+1. romaji 罗马字，适配了训令式和赫本式的罗马字输入方式，额外增加了 `q`键 作长音 `ー`，以释放 -/= 键作翻页之用
 2. ansikana 适配ANSI键盘的假名布局 [查看定义](https://github.com/rimeinn/rime-kagiroi/blob/main/kagiroi_ansikana.dict.yaml)
 3. szromaji 作者自定义的一套扩展假名布局
 
